@@ -9,7 +9,8 @@ JP="カタナ刀居合武器変身師範道場侍"
 sub(){ $PY -m fontTools.subset "$1" --output-file="$2" --flavor=woff2 --layout-features='*' --no-hinting --desubroutinize "${@:3}"; }
 sub $S/Anton-Regular.ttf $O/anton-latin.woff2 --unicodes="$LATIN"
 sub $S/Archivo.ttf       $O/archivo-latin.woff2 --unicodes="$LATIN"
-sub $S/Oswald.ttf        $O/oswald-cyr.woff2 --unicodes="$CYR"
+$PY -m fontTools.varLib.instancer $S/Oswald.ttf wght=700 -o $S/Oswald-Bold.ttf -q
+sub $S/Oswald-Bold.ttf        $O/oswald-cyr.woff2 --unicodes="$CYR"
 sub $S/Golos.ttf         $O/golos-cyr.woff2 --unicodes="$CYR"
 sub $S/DelaGothicOne-Regular.ttf $O/dela-jp.woff2 --text="$JP"
 ls -la $O

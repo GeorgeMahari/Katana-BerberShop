@@ -1,0 +1,134 @@
+{
+  "viewBox": "0 0 2048 2048",
+  "order": [
+    "0-base.svg",
+    "6-newhair.svg",
+    "7-newbeard.svg",
+    "1-hair-nape.svg",
+    "2-hair-crown.svg",
+    "3-hair-sides.svg",
+    "4-beard-a.svg",
+    "5-beard-b.svg"
+  ],
+  "layers": {
+    "0-base.svg": {
+      "bbox": {
+        "x": 514,
+        "y": 514,
+        "w": 1052,
+        "h": 1534
+      },
+      "center": [
+        1019,
+        1419
+      ],
+      "note": "static"
+    },
+    "6-newhair.svg": {
+      "bbox": {
+        "x": 638,
+        "y": 408,
+        "w": 660,
+        "h": 602
+      },
+      "center": [
+        935,
+        669
+      ],
+      "scaleY": {
+        "from": 0,
+        "to": 1,
+        "origin": [
+          1000,
+          1000
+        ],
+        "css": "transform-box:view-box;transform-origin:1000px 1000px"
+      },
+      "note": "scalp line (bottom of fade) y=1000; grows upward"
+    },
+    "7-newbeard.svg": {
+      "bbox": {
+        "x": 984,
+        "y": 962,
+        "w": 288,
+        "h": 196
+      },
+      "center": [
+        1120,
+        1063
+      ],
+      "reveal": {
+        "axis": "x",
+        "startX": 985,
+        "endX": 1272,
+        "note": "clip-path inset from the right: ear (left) -> chin (right)"
+      }
+    },
+    "1-hair-nape.svg": {
+      "bbox": {
+        "x": 452,
+        "y": 594,
+        "w": 542,
+        "h": 926
+      },
+      "center": [
+        713,
+        1068
+      ],
+      "note": "old hair: rotate/fall around center (centroid)"
+    },
+    "2-hair-crown.svg": {
+      "bbox": {
+        "x": 460,
+        "y": 294,
+        "w": 926,
+        "h": 558
+      },
+      "center": [
+        943,
+        572
+      ],
+      "note": "old hair: rotate/fall around center (centroid)"
+    },
+    "3-hair-sides.svg": {
+      "bbox": {
+        "x": 710,
+        "y": 646,
+        "w": 456,
+        "h": 502
+      },
+      "center": [
+        935,
+        875
+      ],
+      "note": "old hair: rotate/fall around center (centroid)"
+    },
+    "4-beard-a.svg": {
+      "bbox": {
+        "x": 878,
+        "y": 978,
+        "w": 508,
+        "h": 460
+      },
+      "center": [
+        1131,
+        1181
+      ],
+      "note": "old hair: rotate/fall around center (centroid)"
+    },
+    "5-beard-b.svg": {
+      "bbox": {
+        "x": 942,
+        "y": 896,
+        "w": 404,
+        "h": 270
+      },
+      "center": [
+        1136,
+        1031
+      ],
+      "note": "old hair: rotate/fall around center (centroid)"
+    }
+  },
+  "coverage": "layers 1-5 fully cover 6+7 (pixel check qa/tmp/s4-cover.mjs: 0 uncovered px)"
+}

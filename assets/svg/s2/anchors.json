@@ -1,0 +1,17 @@
+{
+  "viewBox": [0, 0, 2048, 1152],
+  "axisY": 576,
+  "drawTranslateX": 780,
+  "sayaMouthX": 820,
+  "bladeTipX_p0": 60,
+  "bladeTipX_drawn": 840,
+  "bladeLength": 730,
+  "bladeVisibleAfterDraw": { "from": 840, "to": 1570, "length": 730, "habakiDrawn": [1570, 1610] },
+  "bbox": {
+    "_note": "x0,y0,x1,y1; geometry = shapes without stroke, withStroke = includes 10u sumi outline / cord strokes",
+    "saya.svg":  { "geometry": [40, 536, 820, 704], "withStroke": [35, 525, 825, 712] },
+    "blade.svg": { "geometry": [60, 546, 830, 606], "withStroke": [55, 541, 835, 611] },
+    "hilt.svg":  { "geometry": [827, 480, 1215, 672], "withStroke": [824, 475, 1220, 677] }
+  },
+  "hiltDrawnBBox": [1604, 475, 2000, 677]
+}

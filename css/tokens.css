@@ -1,0 +1,82 @@
+/* ==========================================================================
+   KATANA — tokens: culori, scală, fonturi
+   ========================================================================== */
+
+/* --- Fonturi self-hosted (SIL OFL 1.1, vezi CREDITS.md) ------------------ */
+/* Anton: titluri (latin). Pentru rusă, aceeași familie cade pe Oswald Bold (chirilic). */
+@font-face {
+  font-family: "K Display";
+  src: url("../assets/fonts/anton-latin.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0000-024F, U+2000-206F, U+2190-2193, U+20AC, U+2116;
+}
+@font-face {
+  font-family: "K Display";
+  src: url("../assets/fonts/oswald-cyr.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491;
+  size-adjust: 104%;
+}
+/* Archivo variable: wdth 62–125, wght 100–900. Rusă: Golos Text (chirilic). */
+@font-face {
+  font-family: "K Sans";
+  src: url("../assets/fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+  unicode-range: U+0000-024F, U+2000-206F, U+2190-2193, U+20AC, U+2116;
+}
+@font-face {
+  font-family: "K Sans";
+  src: url("../assets/fonts/golos-cyr.woff2") format("woff2");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+/* Dela Gothic One: doar caracterele カタナ刀居合武器変身師範道場侍 */
+@font-face {
+  font-family: "K Kanji";
+  src: url("../assets/fonts/dela-jp.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* --- Paletă --------------------------------------------------------- */
+  --shu: #D7261E;        /* vermilion: hero, sigilii, CTA */
+  --shu-dark: #B41F18;
+  --shu-deep: #8E1712;
+  --washi: #F3EBDD;      /* crem hârtie */
+  --washi-dark: #DCD2C1;
+  --sumi: #15110E;       /* cerneală */
+  --sumi-2: #2A2420;
+  --sumi-3: #3A332D;
+  --hagane: #A9B2B7;     /* oțel */
+  --kin: #B8913A;        /* auriu stins, rar */
+  --kin-light: #CFAE5E;
+
+  /* Text crem pe roșu: #F3EBDD pe #D7261E are contrast ~4.2:1, sub AA pentru text mic.
+     Textul MIC de pe roșu folosește --on-shu (alb cald, ~4.9:1); titlurile mari rămân washi. */
+  --on-shu: #FFFDF8;
+
+  /* --- Fonturi -------------------------------------------------------- */
+  --f-display: "K Display", "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-sans: "K Sans", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-kanji: "K Kanji", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+
+  /* --- Scală: cadrul de design are 1507px lățime ----------------------- */
+  --vw: 1vw;                         /* suprascris din JS cu lățimea fără scrollbar */
+  --u: calc(var(--vw) * 100 / 1507);
+  --side: calc(121 * var(--u));
+  --nav-h: calc(84 * var(--u));
+
+  /* Cap-height Anton = 1760/2048 = 0.859 (măsurat și la rulare pe canvas) */
+  --cap: 0.859;
+
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --focus: 3px solid var(--kin);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --u: calc(var(--vw) * 100 / 1300);
+    --side: 22px;
+    --nav-h: 56px;
+  }
+}

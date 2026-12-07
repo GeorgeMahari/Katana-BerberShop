@@ -1,0 +1,15 @@
+{
+  "viewBox": [0, 0, 2048, 2048],
+  "layers": {
+    "0-base.svg":            { "anchor": [1024, 880],  "bbox": [466, 324, 1630, 2048] },
+    "1-hachimaki.svg":       { "anchor": [1024, 560],  "scaleFrom": [0.10, 0.60], "bbox": [630, 480, 1208, 804] },
+    "2-haori.svg":           { "anchor": [1024, 900],  "scaleFrom": [0.30, 0.70], "bbox": [494, 840, 1656, 2048] },
+    "3-apron.svg":           { "anchor": [1024, 1180], "scaleFrom": [0.55, 0], "bbox": [712, 1150, 1348, 2048] },
+    "4-saya-back.svg":       { "anchor": [1300, 700],  "bbox": [410, 368, 1618, 1654], "handlesEnd": [1560, 420], "kojiriTip": [428, 1640] },
+    "5-razor.svg":           { "anchor": [1420, 1250], "bbox": [1284, 900, 1478, 1400], "bladeTip": [1299.4, 905.5], "handleEnd": [1459.3, 1396.8] },
+    "5-razor-bladeshape.svg":{ "anchor": [1420, 1250], "bbox": [1288, 904, 1414, 1186] }
+  },
+  "s6": {
+    "razor-saya.svg":        { "anchor": [1240, 1150], "mouth": [1240, 1150], "bottom": [1240, 1432], "bbox": [1186, 1138, 1296, 1434] }
+  }
+}

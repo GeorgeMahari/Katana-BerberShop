@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO-PROPRIETAR: înlocuiește example.com cu adresa reală a site-ului
+Sitemap: https://example.com/sitemap.xml

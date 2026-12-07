@@ -1,0 +1,22 @@
+# Decizii luate în lucrul nesupravegheat
+
+Format: **decizia** — alternativa respinsă — motivul.
+
+1. **Rădăcina site-ului e chiar folderul proiectului** (unde e `PROMPT.md`), nu un subfolder `katana/`. — Subfolder `katana/`. — Promptul cere lucrul „exclusiv în folderul proiectului”; un nivel în plus nu aduce nimic, iar deploy-ul (Netlify drag-and-drop) se face oricum pe un folder.
+2. **Fonturi chirilice suplimentare: Oswald Bold (titluri) și Golos Text (text), încărcate prin `unicode-range`.** — Doar Anton/Archivo. — Anton și Archivo nu au glife chirilice; fără ele rusa ar cădea pe fonturi de sistem. Prin `unicode-range` fișierele chirilice se descarcă doar când pagina e în rusă. Oswald e instanțiat static la 700 (seamănă cu Anton).
+3. **Dela Gothic One** pentru kanji/katakana (nu Mochiy Pop One). — Mochiy Pop One. — Dela Gothic e mai grafic, mai potrivit cu Anton; subsetul are 3 KB.
+4. **Scena hero se micșorează pe ecrane late și joase:** latura = `min(1386u, (100svh − 54u) / 0.72)`. — 1386u fix. — Cu 1386u fix, pe 16:9 (înălțime vizibilă ≈ 848u) briciul de la y=1250/2048 ar fi ieșit sub ecran. Titlul rămâne exact pe dimensiunile din specificație.
+5. **Particulele hero acoperă tot stratul sticky** (nu un canvas pătrat 1507u²). — Canvas 1507u². — Pe 16:9 pătratul depășea oricum ecranul; rezultatul vizual e identic, iar canvasul e mai mic.
+6. **Nav-ul e fix pe toată pagina**, transparent peste hero și sumi semi-opac după hero. — Nav doar în hero. — Navigarea (și butonul de programare) trebuie să fie accesibile oriunde.
+7. **Text mic pe roșu: `#FFFDF8` în loc de washi.** — Washi peste tot. — Washi `#F3EBDD` pe `#D7261E` are contrast ≈ 4.2:1 (sub AA pentru text mic). Alb cald dă ≈ 4.9:1. Titlurile mari rămân washi (AA large ≥ 3:1).
+8. **Scena 02 → 03:** scena 03 e trasă în sus sub scena 02 (margin-top negativ calculat în JS = 30 % din traseul lui 02 + un ecran), iar a doua jumătate a scenei 02 e o clonă vizuală `aria-hidden` + `inert`. — Captură raster a scenei sau o singură jumătate. — Despicarea reală dezvăluie scena 03 vie, fără imagini suplimentare.
+9. **Tranzițiile 01→02, 03→04, 05→06:** marginea de sus a scenei următoare e tăiată diagonal (clip-path), o linie de tăietură se desenează rapid (stroke-dashoffset), apoi „se despică” (se îngroașă scurt și dispare). Unghiul și înălțimea diferă la fiecare tranziție. — Despicarea completă a fiecărei scene (clonare). — Clonarea hero-ului (canvas WebGL) ar dubla costul; efectul rămâne citibil și reversibil.
+10. **Manifestul din scena 02 apare de două ori:** gravat pe lamă (decorativ, aria-hidden) și cu litere mari sub sabie, cuvânt cu cuvânt, sincron cu lama. — Doar pe lamă. — Pe mobil lama are ~20 px înălțime; textul trebuie să rămână lizibil.
+11. **Scena 06:** sticky-ul conține doar perdeaua, ușa, maestrul și butonul mare; programul, adresa și contactele sunt într-un bloc normal imediat după. — Tot conținutul în sticky. — Pe mobil nu încape în 100svh; în plus, informația de contact trebuie să fie ușor de citit și selectat.
+12. **Recenziile** nu există până nu sunt completate în `DATA.reviews`; componenta e ascunsă cât timp lista e goală. — Exemple de recenzii. — Promptul interzice recenzii inventate.
+13. **Butoanele „Programează-te”:** `CONFIG.bookingUrl` → altfel WhatsApp (dacă e completat) → altfel `tel:` (dacă telefonul nu mai e placeholder) → altfel ancoră spre secțiunea de contact. — Link mort. — Să nu existe niciodată un buton care nu duce nicăieri.
+14. **Reduced motion:** toate scenele afișează starea finală, cu excepția scenei 02 care afișează sabia scoasă cu manifestul (starea „despicată” ar ascunde conținutul). — p = 1 peste tot. — La p = 1 scena 02 nu mai are nimic vizibil.
+15. **Ilustrațiile sunt `<img>` SVG separate**, nu SVG inline. — Inline. — Se pot încărca leneș, se cache-uiesc (maestrul e refolosit în scena 06) și HTML-ul rămâne mic.
+16. **Simularea particulelor rulează pe CPU, randarea pe GPU** (WebGL2 instanțiat, atlas din 3 forme rasterizate o dată), cu fallback Canvas 2D. — Simulare în shader. — Câteva sute de particule; codul e mult mai simplu de întreținut.
+17. **Scena 03 pe ecrane ≥ 768px folosește track orizontal; pe mobil și în reduced motion cardurile sunt stivuite.** — Conform specificației.
+18. **Uneltele de dezvoltare** (Playwright, venv Python cu fontTools/brotli pentru subset) sunt locale: `node_modules/` și `tools/.venv/` (ambele în `.gitignore`). Site-ul nu are nicio dependență de runtime.

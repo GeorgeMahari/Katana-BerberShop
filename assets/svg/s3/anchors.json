@@ -1,0 +1,263 @@
+{
+  "viewBox": "0 0 1024 1024",
+  "note": "Anchor = assembly/scale origin (x,y) in viewBox units. bbox = [x, y, width, height] of the painted shape incl. sumi stroke (approx, +8 pad). Default layer order (bottom->top): kake, handle, blade, detail.",
+  "files": {
+    "kake.svg": {
+      "anchor": {
+        "x": 512,
+        "y": 912
+      },
+      "note": "cradle bottoms: left (272,760), right (771,560); base plinth y 850-912",
+      "bbox": [
+        116,
+        502,
+        776,
+        432
+      ]
+    },
+    "t1-blade.svg": {
+      "anchor": {
+        "x": 467.5,
+        "y": 578.5
+      },
+      "role": "blades (katana, hamon)",
+      "bbox": [
+        390,
+        321,
+        505,
+        326
+      ]
+    },
+    "t1-handle.svg": {
+      "anchor": {
+        "x": 467.5,
+        "y": 578.5
+      },
+      "role": "shanks + braided rings",
+      "bbox": [
+        122,
+        486,
+        377,
+        394
+      ]
+    },
+    "t1-detail.svg": {
+      "anchor": {
+        "x": 467.5,
+        "y": 578.5
+      },
+      "role": "pivot tsuba",
+      "bbox": [
+        394,
+        505,
+        131,
+        131
+      ]
+    },
+    "t2-blade.svg": {
+      "anchor": {
+        "x": 624.4,
+        "y": 523.7
+      },
+      "role": "cutting head + teeth",
+      "bbox": [
+        581,
+        335,
+        283,
+        276
+      ]
+    },
+    "t2-handle.svg": {
+      "anchor": {
+        "x": 383.3,
+        "y": 621.1
+      },
+      "role": "body (sumi, shu tsuka-ito grip)",
+      "anchorNote": "body centre; joins head at collar 624.4,523.7",
+      "bbox": [
+        85,
+        437,
+        560,
+        352
+      ]
+    },
+    "t2-detail.svg": {
+      "anchor": {
+        "x": 624.4,
+        "y": 523.7
+      },
+      "role": "tsuba collar + head screws",
+      "bbox": [
+        533,
+        383,
+        193,
+        266
+      ]
+    },
+    "t3-blade.svg": {
+      "anchor": {
+        "x": 462.4,
+        "y": 619.4
+      },
+      "role": "one-piece steel blade",
+      "bbox": [
+        415,
+        359,
+        476,
+        301
+      ]
+    },
+    "t3-handle.svg": {
+      "anchor": {
+        "x": 462.4,
+        "y": 619.4
+      },
+      "role": "wrapped handle",
+      "bbox": [
+        94,
+        566,
+        383,
+        227
+      ]
+    },
+    "t3-detail.svg": {
+      "anchor": {
+        "x": 462.4,
+        "y": 619.4
+      },
+      "role": "reflection band + kin habaki",
+      "bbox": [
+        409,
+        392,
+        412,
+        281
+      ]
+    },
+    "t4-blade.svg": {
+      "anchor": {
+        "x": 430.9,
+        "y": 621.3
+      },
+      "role": "rolled washi towel with shu stripes",
+      "bbox": [
+        98,
+        423,
+        651,
+        381
+      ]
+    },
+    "t4-handle.svg": {
+      "anchor": {
+        "x": 690,
+        "y": 884
+      },
+      "role": "black lacquer lather bowl, kin rim",
+      "bbox": [
+        544,
+        636,
+        276,
+        248
+      ]
+    },
+    "t4-detail.svg": {
+      "anchor": {
+        "x": 756,
+        "y": 706
+      },
+      "role": "shaving brush + 3 steam lines",
+      "anchorNote": "brush base in lather",
+      "bbox": [
+        239,
+        256,
+        633,
+        481
+      ]
+    },
+    "t5-blade.svg": {
+      "anchor": {
+        "x": 512,
+        "y": 548
+      },
+      "role": "katana scissors (blades + rings)",
+      "bbox": [
+        212,
+        283,
+        654,
+        550
+      ]
+    },
+    "t5-handle.svg": {
+      "anchor": {
+        "x": 512,
+        "y": 548
+      },
+      "role": "kamisori razor, crossed",
+      "bbox": [
+        176,
+        295,
+        654,
+        456
+      ]
+    },
+    "t5-detail.svg": {
+      "anchor": {
+        "x": 512,
+        "y": 548
+      },
+      "role": "large kin tsuba at the crossing",
+      "bbox": [
+        404,
+        440,
+        200,
+        200
+      ]
+    },
+    "t6-blade.svg": {
+      "anchor": {
+        "x": 471.5,
+        "y": 561.8
+      },
+      "role": "short rounded blades",
+      "bbox": [
+        408,
+        348,
+        392,
+        264
+      ]
+    },
+    "t6-handle.svg": {
+      "anchor": {
+        "x": 471.5,
+        "y": 561.8
+      },
+      "role": "shanks + big washi rings",
+      "bbox": [
+        122,
+        445,
+        386,
+        381
+      ]
+    },
+    "t6-detail.svg": {
+      "anchor": {
+        "x": 471.5,
+        "y": 561.8
+      },
+      "role": "pivot rivet + shu ribbon bow",
+      "bbox": [
+        284,
+        506,
+        222,
+        120
+      ]
+    }
+  },
+  "order": {
+    "default": [
+      "kake.svg",
+      "tN-handle.svg",
+      "tN-blade.svg",
+      "tN-detail.svg"
+    ]
+  }
+}
