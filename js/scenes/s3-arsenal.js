@@ -58,11 +58,21 @@ export function initArsenal(sec, ctx, register) {
   function measure() {
     const vh = innerHeight;
     const reduced = document.documentElement.classList.contains('reduced');
-    if (mobileMQ.matches || reduced) {
-      sec.style.height = ''; sec.style.marginTop = ''; hold = 0; dist = 0;
+    if (reduced) {
+      sec.style.height = ''; sec.style.marginTop = ''; sec.style.paddingTop = ''; hold = 0; dist = 0;
       track.style.transform = '';
       return;
     }
+    if (mobileMQ.matches) {
+      // fără track: scena e trasă sub despicarea din 02, iar antetul urcă în cadru în timpul despicării
+      const t2 = prev.offsetHeight - vh;
+      const h = Math.round(t2 * 0.3);
+      sec.style.height = ''; hold = 0; dist = 0; track.style.transform = '';
+      sec.style.marginTop = `${-(h + vh)}px`;
+      sec.style.paddingTop = `${Math.round(h * 0.35)}px`;
+      return;
+    }
+    sec.style.paddingTop = '';
     // scena 03 stă sub jumătățile despicate ale scenei 02: o tragem în sus cu 30 % din traseul lui 02 + un ecran
     const travel2 = prev.offsetHeight - vh;
     hold = Math.round(travel2 * 0.3);
@@ -73,6 +83,16 @@ export function initArsenal(sec, ctx, register) {
 
   build();
   ctx.onLang(build);
+  track.addEventListener('focusin', e => {
+    if (!dist || mobileMQ.matches) return;
+    const li = e.target.closest('.card, .card-end');
+    if (!li) return;
+    // poziționează scroll-ul vertical astfel încât elementul focusat să fie în centrul track-ului
+    const vw = document.documentElement.clientWidth;
+    const x = Math.min(dist, Math.max(0, li.offsetLeft + li.offsetWidth / 2 - vw / 2));
+    const top = sec.getBoundingClientRect().top + scrollY + hold + (x / dist) * dist * 1.15;
+    scrollTo({ top, behavior: 'auto' });
+  });
   mobileMQ.addEventListener?.('change', measure);
 
   function assemble(card, lp) {

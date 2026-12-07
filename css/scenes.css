@@ -21,7 +21,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 }
 .kicker .kanji { font-size: 1.5em; letter-spacing: .05em; }
 .scene-head h2 {
-  font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: .92;
+  font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: 1;
   font-size: max(46px, calc(104 * var(--u))); letter-spacing: .005em; margin-top: .12em;
 }
 .scene-head .intro { margin-top: 24px; font-size: max(16px, calc(20 * var(--u))); font-weight: 500; max-width: 34ch; }
@@ -38,7 +38,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 /* ========================= 01 HERO ========================= */
 .s1 { height: 300vh; background: var(--shu); z-index: 1; color: var(--washi); }
 .s1 .sticky { background: var(--shu); }
-.s1-cam { position: absolute; inset: 0; transform-origin: 50% 40%; }
+.s1-cam { position: absolute; inset: 0; transform-origin: 50% 22%; }
 .s1-kata {
   position: absolute; left: 50%; top: calc(158 * var(--u)); transform: translateX(-50%);
   font-size: calc(56 * var(--u)); line-height: 1; letter-spacing: .32em; text-indent: .32em; color: var(--washi); white-space: nowrap;
@@ -61,7 +61,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
   background: #fff; transform: translateX(-200%) skewX(-24deg); opacity: .95;
 }
 .scroll-hint {
-  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 41;
+  position: absolute; left: calc(var(--side) + 28px); bottom: 22px; z-index: 41;
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--on-shu);
 }
@@ -96,11 +96,12 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 }
 .manifesto {
   position: absolute; z-index: 5; left: calc(var(--side) + 44 * var(--u)); bottom: calc(70 * var(--u));
-  display: flex; gap: calc(26 * var(--u)); font-family: var(--f-display); text-transform: uppercase;
+  right: calc(var(--side) + 44 * var(--u) + max(280px, 470 * var(--u)) + 40 * var(--u));
+  display: flex; flex-wrap: wrap; gap: 0 calc(26 * var(--u)); font-family: var(--f-display); text-transform: uppercase;
   font-size: max(30px, calc(64 * var(--u))); line-height: 1; color: var(--sumi);
 }
-.manifesto li { overflow: hidden; }
-.manifesto span { display: block; transform: translateY(105%); }
+.manifesto li { overflow: hidden; padding-top: .22em; margin-top: -.22em; }
+.manifesto span { display: block; transform: translateY(135%); }
 .manifesto li + li::before { content: "·"; position: absolute; margin-left: calc(-18 * var(--u)); color: var(--shu); }
 .manifesto li { position: relative; }
 .philosophy {
@@ -122,7 +123,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
   position: relative; flex: 0 0 var(--w); width: var(--w); display: flex; flex-direction: column;
   background: var(--sumi-2); border: 1px solid rgb(243 235 221 / .12); padding: calc(26 * var(--u)); overflow: hidden;
 }
-.card-art { position: relative; aspect-ratio: 1; width: 100%; max-height: 52%; align-self: center; flex: 0 1 auto; }
+.card-art { position: relative; width: 100%; flex: 1 1 0; min-height: 90px; }
 .card-art .layer { transform-origin: var(--ox, 50%) var(--oy, 50%); }
 .card-art .glint-band {
   position: absolute; inset: 0; pointer-events: none; opacity: 0;
@@ -131,8 +132,8 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 }
 .card.is-current .glint-band { opacity: 1; animation: glint 2.6s ease-in-out infinite; }
 @keyframes glint { 0% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
-.card-num { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--kin-light); margin-top: auto; }
-.card h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: max(26px, calc(40 * var(--u))); line-height: 1; margin-top: 8px; }
+.card-num { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--kin-light); margin-top: 8px; }
+.card h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: max(26px, calc(40 * var(--u))); line-height: 1.08; margin-top: 8px; }
 .card .desc { margin-top: 10px; font-size: max(15px, calc(17 * var(--u))); line-height: 1.45; color: rgb(243 235 221 / .85); }
 .card .meta { display: flex; gap: 18px; margin-top: 14px; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--hagane); }
 .card .meta b { color: var(--washi); font-weight: 800; }
@@ -146,7 +147,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .hanko small { display: block; font-size: 10px; letter-spacing: .1em; }
 .card.is-current .hanko { opacity: 1; transform: rotate(-6deg) scale(1); }
 .card-end { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; padding: 0 calc(40 * var(--u)); }
-.card-end p { font-family: var(--f-display); text-transform: uppercase; font-size: max(40px, calc(84 * var(--u))); line-height: .95; max-width: 8ch; }
+.card-end p { font-family: var(--f-display); text-transform: uppercase; font-size: max(40px, calc(84 * var(--u))); line-height: 1.06; max-width: 8ch; }
 
 /* ========================= 04 TRANSFORMARE ========================= */
 .s4 { height: 350vh; z-index: 4; }
@@ -175,6 +176,8 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .s4.is-after .c-before { opacity: .25; }
 .s4.is-after .c-after { opacity: 1; }
 .s4.is-red .c-arrow { color: var(--washi); }
+.s4.is-red .kicker, .s4.is-red .c-before { color: var(--washi); }
+.s4.is-red .frame { --label: var(--on-shu); --line: rgb(243 235 221 / .5); }
 .s4-lines {
   position: absolute; z-index: 10; right: calc(var(--side) + 44 * var(--u)); bottom: calc(90 * var(--u));
   width: calc(460 * var(--u)); min-width: 290px; display: grid; gap: 14px;
@@ -188,7 +191,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 /* ========================= 05 MAEȘTRII ========================= */
 .s5 { z-index: 5; background: var(--washi); }
 .s5-inner { position: relative; padding: calc(var(--nav-h) + 90 * var(--u)) calc(var(--side) + 44 * var(--u)) calc(180 * var(--u)); }
-.s5 .scene-head { position: relative; left: auto; top: auto; max-width: none; margin-bottom: calc(70 * var(--u)); }
+.s5 .scene-head { position: relative; left: auto; right: auto; top: auto; max-width: none; margin-bottom: calc(70 * var(--u)); }
 .s5-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(36 * var(--u)); }
 .master { opacity: 0; transform: translateX(-70px); transition: opacity .7s var(--ease-out), transform .9s var(--ease-out); transition-delay: calc(var(--i) * 80ms); }
 .master.in { opacity: 1; transform: none; }
@@ -224,9 +227,11 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .s6-master { position: absolute; left: 22.5%; width: 55%; top: 8%; aspect-ratio: 1; }
 .s6-razor { -webkit-mask: url("../assets/svg/s1/5-razor-bladeshape.svg") 0 0 / 100% 100% no-repeat; mask: url("../assets/svg/s1/5-razor-bladeshape.svg") 0 0 / 100% 100% no-repeat; }
 .s6-cta { position: absolute; z-index: 10; left: calc(var(--side) + 44 * var(--u)); top: 50%; transform: translateY(-40%); max-width: calc(400 * var(--u)); min-width: 260px; }
-.s6-cta h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: max(44px, calc(96 * var(--u))); line-height: .92; margin-top: 10px; }
+.s6-cta h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: max(44px, calc(96 * var(--u))); line-height: 1.02; margin-top: 10px; }
 .s6-cta .lead { margin: 18px 0 30px; font-size: max(16px, calc(20 * var(--u))); color: rgb(243 235 221 / .88); }
-.noren { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.noren { position: absolute; inset: 0; z-index: 30; pointer-events: none; transition: opacity .3s; }
+.s6:has(.s6-cta:focus-within) .noren { opacity: 0; }
+.s6-cta:focus-within { opacity: 1 !important; translate: 0 0 !important; }
 .noren-half { position: absolute; top: 0; height: 100%; width: 50.5%; object-fit: cover; }
 .noren-half.nl { left: 0; object-position: right center; transform-origin: 0 0; }
 .noren-half.nr { right: 0; object-position: left center; transform-origin: 100% 0; }
@@ -273,13 +278,13 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
   .s1-kata { top: 86px; font-size: 22px; }
   .s1-title { top: calc(130px - 252 * var(--u)); }
   .s1-stage { --s: 150vw; top: auto; bottom: 0; }
-  .s1-cam { transform-origin: 50% 100%; }
+  .s1-cam { transform-origin: 50% 8%; }
 
   /* Iai */
   .s2 { height: 200vh; }
   .bg-kanji { font-size: 62vw; }
-  .s2-sword { top: 40%; width: 130%; left: -15%; }
-  .m-words { font-size: calc(var(--vw) * 130 * 22 / 2048); }
+  .s2-sword { top: 40%; width: 100%; left: 0; }
+  .manifesto li + li::before { display: none; }
   .manifesto { left: var(--side); right: var(--side); bottom: auto; top: 58%; flex-wrap: wrap; gap: 4px 22px; font-size: 34px; }
   .philosophy { left: var(--side); right: var(--side); bottom: 28px; max-width: none; min-width: 0; font-size: 15px; }
 
@@ -289,7 +294,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
   .s3-viewport { position: static; }
   .s3-track { flex-direction: column; padding: 0; width: auto; gap: 20px; transform: none !important; }
   .card { --w: auto; flex: none; width: 100%; padding: 22px; }
-  .card-art { max-height: none; width: 78%; }
+  .card-art { flex: none; aspect-ratio: 1; width: 78%; align-self: center; }
   .card-end { padding: 20px 0 0; }
 
   /* Transformare */

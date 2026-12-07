@@ -154,7 +154,7 @@ function initNav() {
   const nav = $('.site-nav');
   const hero = $('#s1');
   // bara devine solidă când hero-ul nu mai e sub ea
-  const check = () => nav.classList.toggle('is-solid', hero.getBoundingClientRect().bottom < nav.offsetHeight + 2);
+  const check = () => nav.classList.toggle('is-solid', hero.getBoundingClientRect().bottom < innerHeight + 2);
   addEventListener('scroll', check, { passive: true }); check();
 
   const burger = $('.burger'), overlay = $('#menu-overlay');

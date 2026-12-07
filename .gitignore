@@ -2,3 +2,6 @@ node_modules/
 tools/.venv/
 _src/fonts/*.ttf
 qa/tmp/
+qa/shots/
+qa/scripts/out/
+qa/lh-mobile.json

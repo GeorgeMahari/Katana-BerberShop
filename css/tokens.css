@@ -27,7 +27,7 @@
 @font-face {
   font-family: "K Sans";
   src: url("../assets/fonts/golos-cyr.woff2") format("woff2");
-  font-weight: 400 900; font-style: normal; font-display: swap;
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
   unicode-range: U+0400-045F, U+0490-0491;
 }
 /* Dela Gothic One: doar caracterele カタナ刀居合武器変身師範道場侍 */

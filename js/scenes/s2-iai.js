@@ -55,7 +55,7 @@ export function initIai(sec, ctx, register) {
       const words = halves.map(h => [...h.querySelectorAll('.manifesto span')]);
       for (const list of words) list.forEach((w, i) => {
         const k = easeOutCubic(win(draw, i / 3 - 0.02, (i + 1) / 3));
-        w.style.transform = `translateY(${((1 - k) * 105).toFixed(2)}%)`;
+        w.style.transform = `translateY(${((1 - k) * 135).toFixed(2)}%)`;
       });
 
       slash.style.strokeDashoffset = String(1 - cut);
