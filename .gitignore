@@ -1,0 +1,4 @@
+node_modules/
+tools/.venv/
+_src/fonts/*.ttf
+qa/tmp/
