@@ -156,7 +156,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .s4 .scene-head h2 { font-size: max(40px, calc(84 * var(--u))); }
 .s4-stage {
   --s: min(calc(100svh * .84), calc(900 * var(--u)));
-  width: var(--s); bottom: calc(var(--s) * -.05); left: calc(50% - var(--s) * .5); z-index: 5;
+  width: var(--s); bottom: calc(var(--s) * -.05); left: calc(43% - var(--s) * .5); z-index: 5;
 }
 .s4-old { transform-origin: var(--ox) var(--oy); }
 .s4-newhair { transform-origin: 50% var(--oy, 48.8%); transform: scaleY(0); }
@@ -222,7 +222,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .s6-scene { position: absolute; inset: 0; }
 .s6-door { left: 50%; bottom: 0; width: max(100%, calc((100svh - var(--nav-h)) * 2048 / 1152)); transform: translateX(-38%); }
 .s6-master { position: absolute; left: 22.5%; width: 55%; top: 8%; aspect-ratio: 1; }
-.s6-razor { transform-origin: 69.3% 61%; }
+.s6-razor { -webkit-mask: url("../assets/svg/s1/5-razor-bladeshape.svg") 0 0 / 100% 100% no-repeat; mask: url("../assets/svg/s1/5-razor-bladeshape.svg") 0 0 / 100% 100% no-repeat; }
 .s6-cta { position: absolute; z-index: 10; left: calc(var(--side) + 44 * var(--u)); top: 50%; transform: translateY(-40%); max-width: calc(400 * var(--u)); min-width: 260px; }
 .s6-cta h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: max(44px, calc(96 * var(--u))); line-height: .92; margin-top: 10px; }
 .s6-cta .lead { margin: 18px 0 30px; font-size: max(16px, calc(20 * var(--u))); color: rgb(243 235 221 / .88); }
@@ -273,6 +273,7 @@ img.layer { object-fit: contain; user-select: none; -webkit-user-drag: none; }
   .s1-kata { top: 86px; font-size: 22px; }
   .s1-title { top: calc(130px - 252 * var(--u)); }
   .s1-stage { --s: 150vw; top: auto; bottom: 0; }
+  .s1-cam { transform-origin: 50% 100%; }
 
   /* Iai */
   .s2 { height: 200vh; }

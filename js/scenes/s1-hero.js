@@ -3,6 +3,7 @@ import { win, clamp, easeOutCubic, easeInOutCubic, backOut } from '../easing.js'
 import { createParticles } from '../particles.js';
 
 const V = 2048; // viewBox-ul ilustrației
+const mobile = matchMedia('(max-width: 767px)');
 // ancoră (în coordonatele desenului), fereastră p, scală de start, easing
 const PIECES = {
   hachimaki: { ax: 1024, ay: 560, a: .14, b: .40, sx: .10, sy: .60, ease: backOut(1.3) },
@@ -76,11 +77,14 @@ export function initHero(sec, ctx, register) {
         el.style.transform = `scale(${sx.toFixed(4)}, ${sy.toFixed(4)})${rot}`;
       }
       const c = easeInOutCubic(p);
-      cam.style.transform = `translateY(${(-4 * c).toFixed(3)}%) scale(${(1 + 0.28 * c).toFixed(4)})`;
+      // pe mobil camera împinge mai puțin (scena e ancorată jos, titlul sus)
+      const z = mobile.matches ? 0.12 : 0.28, ty = mobile.matches ? 0 : -4;
+      cam.style.transform = `translateY(${(ty * c).toFixed(3)}%) scale(${(1 + z * c).toFixed(4)})`;
       // sclipire pe lama briciului la p > .85
       const g = win(p, 0.85, 0.97);
       glint.style.opacity = g > 0 && g < 1 ? '1' : '0';
-      glintBar.style.transform = `translateX(${(-200 + g * 1900).toFixed(1)}%) skewX(-24deg)`;
+      // lama ocupă x ≈ 61–70 % din desen: bara (6 % lățime) traversează doar zona ei
+      glintBar.style.transform = `translateX(${(950 + g * 330).toFixed(1)}%) skewX(-24deg)`;
       hint.style.opacity = String(1 - clamp(p / 0.06));
       fx?.setWind(vel);
     },

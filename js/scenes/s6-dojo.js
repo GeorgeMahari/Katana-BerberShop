@@ -4,7 +4,8 @@ import { win, clamp, easeInOutCubic, easeOutCubic } from '../easing.js';
 
 // Mișcarea briciului (coordonate în desenul maestrului, 2048²): din mână → în teaca de la brâu.
 // Valorile sunt calibrate pe assets/svg/s1/5-razor.svg și assets/svg/s6/razor-saya.svg.
-export const RAZOR = { from: [1420, 1250], to: [1240, 1300], rot: 160, clipFrom: 0, clipTo: 62 };
+// vârful lamei (1299,905) se rotește 199° în jurul pumnului și ajunge în gura tecii (1240,1150) → adânc la y≈1420
+export const RAZOR = { from: [1420, 1250], to: [1240, 1054], rot: 199.3 };
 
 export function initDojo(sec, ctx, register) {
   const nl = sec.querySelector('.noren-half.nl');

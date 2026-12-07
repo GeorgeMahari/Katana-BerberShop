@@ -153,8 +153,6 @@ function jsonLd() {
 function initNav() {
   const nav = $('.site-nav');
   const hero = $('#s1');
-  new IntersectionObserver(([e]) => nav.classList.toggle('is-solid', !e.isIntersecting), { rootMargin: '-60px 0px 0px 0px', threshold: 0 })
-    .observe($('#s2'));
   // bara devine solidă când hero-ul nu mai e sub ea
   const check = () => nav.classList.toggle('is-solid', hero.getBoundingClientRect().bottom < nav.offsetHeight + 2);
   addEventListener('scroll', check, { passive: true }); check();
