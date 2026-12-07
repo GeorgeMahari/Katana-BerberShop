@@ -60,7 +60,12 @@ export function initHero(sec, ctx, register) {
 
   let fx = null;
   const canvas = sec.querySelector('.s1-particles');
-  if (!reduced) fx = createParticles(canvas, { ambient: 42, colors: ['#F3EBDD', '#FBF6EE', '#8E1712', '#B41F18'] });
+  // petalele pornesc după încărcare, când firul principal e liber (nu concurează cu prima pictare)
+  if (!reduced) {
+    const start = () => { fx = createParticles(canvas, { ambient: 42, colors: ['#F3EBDD', '#FBF6EE', '#8E1712', '#B41F18'] }); };
+    const idle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300));
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  }
   const hint = sec.querySelector('.scroll-hint');
 
   register(sec, {

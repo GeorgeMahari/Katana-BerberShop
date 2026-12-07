@@ -52,6 +52,10 @@ class GLRenderer {
   constructor(canvas) {
     const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: true, alpha: true });
     if (!gl) throw new Error('no webgl2');
+    // GPU emulat software (SwiftShader/llvmpipe): Canvas 2D e mult mai ieftin
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '';
+    if (/swiftshader|llvmpipe|software|basic render/i.test(name)) { gl.getExtension('WEBGL_lose_context')?.loseContext(); throw new Error('software gl'); }
     this.gl = gl;
     const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
     const pr = gl.createProgram();
@@ -140,7 +144,13 @@ class Canvas2DRenderer {
 export function createParticles(canvas, opts = {}) {
   atlasCanvas ||= buildAtlas();
   let renderer;
-  try { renderer = new GLRenderer(canvas); } catch { renderer = new Canvas2DRenderer(canvas); }
+  try { renderer = new GLRenderer(canvas); } catch {
+    // un canvas care a cerut deja un context WebGL nu mai poate da 2D: folosim o copie curată
+    const fresh = canvas.cloneNode(false);
+    canvas.replaceWith(fresh);
+    canvas = fresh;
+    renderer = new Canvas2DRenderer(canvas);
+  }
   const isGL = renderer instanceof GLRenderer;
   const small = matchMedia('(max-width: 767px)').matches;
   const ambientN = Math.round((opts.ambient || 0) * (small ? 0.5 : 1));

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KATANA — preview straturi SVG</title>
+<style>
+  body { margin: 0; padding: 24px; background: #888; font: 14px/1.4 system-ui, sans-serif; color: #111; }
+  h1 { margin: 0 0 8px; } h2 { margin: 40px 0 10px; }
+  p.note { margin: 0 0 20px; max-width: 70ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+  .box { position: relative; width: 360px; outline: 1px dashed rgb(0 0 0 / .35); }
+  .box.big { width: 520px; }
+  .box img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cap { font-size: 12px; margin-top: 4px; width: 360px; word-break: break-all; }
+  .cell { display: flex; flex-direction: column; }
+  label { display: inline-flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<h1>Preview straturi SVG</h1>
+<p class="note">Pentru fiecare scenă: întâi toate straturile suprapuse (mare), apoi fiecare strat separat. Liniile punctate arată marginea viewBox-ului. Dacă un strat nu se aliniază, se vede imediat în compoziția mare. <label><input type="checkbox" id="grid"> grilă 10 %</label></p>
+<div id="out"></div>
+<script>
+const S = [
+  { id: 's1 — Hero (2048²)', bg: '#D7261E', ar: 1, files: ['s1/0-base', 's1/2-haori', 's1/3-apron', 's1/1-hachimaki', 's1/4-saya-back', 's1/5-razor'] },
+  { id: 's1 — mască sclipire brici', bg: '#D7261E', ar: 1, files: ['s1/5-razor', 's1/5-razor-bladeshape'] },
+  { id: 's2 — Katana în teacă (2048×1152)', bg: '#F3EBDD', ar: 1152 / 2048, files: ['s2/blade', 's2/hilt', 's2/saya'] },
+  ...['t1', 't2', 't3', 't4', 't5', 't6'].map(t => ({ id: `s3 — ${t} (1024²)`, bg: '#2A2420', ar: 1, files: ['s3/kake', `s3/${t}-handle`, `s3/${t}-blade`, `s3/${t}-detail`] })),
+  { id: 's4 — Înainte (2048²)', bg: '#F3EBDD', ar: 1, files: ['s4/0-base', 's4/6-newhair', 's4/7-newbeard', 's4/1-hair-nape', 's4/2-hair-crown', 's4/3-hair-sides', 's4/4-beard-a', 's4/5-beard-b'] },
+  { id: 's4 — După', bg: '#D7261E', ar: 1, files: ['s4/0-base', 's4/6-newhair', 's4/7-newbeard'] },
+  { id: 's5 — Portrete + ramă (800×1000)', bg: '#F3EBDD', ar: 1.25, files: ['s5/portrait-1', 's5/frame'] },
+  ...[2, 3, 4].map(n => ({ id: `s5 — portret ${n}`, bg: '#F3EBDD', ar: 1.25, files: [`s5/portrait-${n}`, 's5/frame'] })),
+  { id: 's6 — Ușa dojo (2048×1152)', bg: '#15110E', ar: 1152 / 2048, files: ['s6/door'] },
+  { id: 's6 — Maestru echipat + teaca briciului', bg: '#15110E', ar: 1, files: ['s1/0-base', 's1/2-haori', 's1/3-apron', 's1/1-hachimaki', 's1/4-saya-back', 's6/razor-saya', 's1/5-razor'] },
+  { id: 's6 — Noren (2 × 1024×1152)', bg: '#15110E', ar: 1152 / 2048, noren: true, files: ['s6/noren-left', 's6/noren-right'] },
+  { id: 'footer — ensō (600²)', bg: '#15110E', ar: 1, files: ['footer/enso'] },
+  { id: 'mon (200²)', bg: '#D7261E', ar: 1, files: ['mon/mon'] },
+];
+const out = document.getElementById('out');
+const grid = () => document.getElementById('grid').checked
+  ? 'background-image:linear-gradient(rgb(0 0 0/.25) 1px,transparent 1px),linear-gradient(90deg,rgb(0 0 0/.25) 1px,transparent 1px);background-size:10% 10%' : '';
+function box(files, s, big) {
+  const d = document.createElement('div');
+  d.className = 'box' + (big ? ' big' : '');
+  d.style.cssText = `aspect-ratio:${1 / s.ar};background:${s.bg};${grid()}`;
+  files.forEach((f, i) => {
+    const img = new Image(); img.src = f + '.svg'; img.alt = f;
+    if (s.noren && files.length > 1) img.style.cssText = i === 0 ? 'width:50%;right:auto' : 'width:50%;left:50%';
+    d.append(img);
+  });
+  return d;
+}
+function render() {
+  out.replaceChildren();
+  for (const s of S) {
+    const h = document.createElement('h2'); h.textContent = s.id; out.append(h);
+    const row = document.createElement('div'); row.className = 'row';
+    const c = document.createElement('div'); c.className = 'cell';
+    c.append(box(s.files, s, true));
+    row.append(c);
+    if (s.files.length > 1 && !s.noren) for (const f of s.files) {
+      const cell = document.createElement('div'); cell.className = 'cell';
+      const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = f + '.svg';
+      cell.append(box([f], s), cap); row.append(cell);
+    }
+    out.append(row);
+  }
+}
+document.getElementById('grid').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

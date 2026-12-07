@@ -186,8 +186,6 @@ function initLazy() {
     for (const e of entries) if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
   }, { rootMargin: '150% 0px' });
   $$('.scene, .site-footer').forEach(s => io.observe(s));
-  // dacă utilizatorul sare direct (ancoră), încarcă oricum tot după prima pictare
-  addEventListener('load', () => setTimeout(() => load(document), 2500));
 }
 
 /* ------------------------------------------- tăieturi între scene (cut-in) */
